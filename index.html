@@ -1,510 +1,95 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>YiJing Astro Support</title>
-  <meta name="description" content="Support, contact, and privacy information for the YiJing Astro iOS app." />
-  <style>
-    :root {
-      --background: #f7f4ed;
-      --surface: #ffffff;
-      --primary-text: #1e2128;
-      --secondary-text: #626a77;
-      --brand: #ae2f45;
-      --brand-dark: #822233;
-      --gold: #cb8d3a;
-      --teal: #207c81;
-      --indigo: #47579b;
-      --green: #427e5a;
-      --coral: #c0564b;
-      --border: rgba(0, 0, 0, 0.08);
-      --shadow: rgba(30, 33, 40, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--primary-text);
-      background: var(--background);
-      line-height: 1.6;
-    }
-
-    a {
-      color: var(--brand);
-      text-decoration-thickness: 2px;
-      text-underline-offset: 3px;
-    }
-
-    header {
-      background:
-        linear-gradient(135deg, rgba(174, 47, 69, 0.96), rgba(71, 87, 155, 0.92)),
-        linear-gradient(45deg, var(--gold), var(--teal));
-      color: white;
-      padding: 28px 20px 54px;
-    }
-
-    nav,
-    .hero,
-    main,
-    footer {
-      max-width: 1040px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    nav {
-      margin-bottom: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 700;
-    }
-
-    .mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--brand);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 0.95rem;
-    }
-
-    .nav-links a {
-      color: white;
-      text-decoration-color: rgba(255, 255, 255, 0.65);
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
-      gap: 36px;
-      align-items: center;
-    }
-
-    h1 {
-      margin: 0 0 16px;
-      font-size: clamp(2.5rem, 6vw, 4.8rem);
-      line-height: 1;
-      letter-spacing: 0;
-    }
-
-    .hero p {
-      margin: 0;
-      max-width: 680px;
-      font-size: 1.15rem;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    .hero-actions {
-      margin-top: 28px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: 8px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .button.primary {
-      background: var(--surface);
-      color: var(--brand);
-    }
-
-    .button.secondary {
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      color: white;
-    }
-
-    .app-preview {
-      width: min(100%, 290px);
-      margin-left: auto;
-      border: 10px solid rgba(255, 255, 255, 0.36);
-      border-radius: 32px;
-      background: var(--background);
-      color: var(--primary-text);
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
-      aspect-ratio: 9 / 16;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .preview-top {
-      display: grid;
-      gap: 14px;
-    }
-
-    .preview-title {
-      margin: 0;
-      font-size: 1.45rem;
-      line-height: 1.15;
-    }
-
-    .hexagram {
-      display: grid;
-      gap: 9px;
-      margin: 8px 0 4px;
-    }
-
-    .line {
-      height: 9px;
-      border-radius: 4px;
-      background: var(--brand);
-    }
-
-    .line.gold {
-      background: var(--gold);
-    }
-
-    .line.teal {
-      background: var(--teal);
-    }
-
-    .line.broken {
-      background: linear-gradient(90deg, var(--brand) 0 42%, transparent 42% 58%, var(--brand) 58% 100%);
-    }
-
-    .line.broken.gold {
-      background: linear-gradient(90deg, var(--gold) 0 42%, transparent 42% 58%, var(--gold) 58% 100%);
-    }
-
-    .line.broken.teal {
-      background: linear-gradient(90deg, var(--teal) 0 42%, transparent 42% 58%, var(--teal) 58% 100%);
-    }
-
-    .preview-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .mini-card {
-      min-height: 58px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      padding: 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .mini-card:nth-child(1) {
-      color: var(--teal);
-    }
-
-    .mini-card:nth-child(2) {
-      color: var(--gold);
-    }
-
-    .mini-card:nth-child(3) {
-      color: var(--indigo);
-    }
-
-    .mini-card:nth-child(4) {
-      color: var(--green);
-    }
-
-    .app-preview p {
-      color: var(--secondary-text);
-      font-size: 0.95rem;
-      margin: 0;
-    }
-
-    main {
-      margin-top: -28px;
-      padding: 0 20px 56px;
-    }
-
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 28px;
-      margin-bottom: 18px;
-      box-shadow: 0 8px 24px var(--shadow);
-    }
-
-    h2 {
-      margin: 0 0 12px;
-      font-size: 1.55rem;
-      line-height: 1.2;
-      letter-spacing: 0;
-    }
-
-    h3 {
-      margin: 22px 0 8px;
-      font-size: 1.05rem;
-    }
-
-    p {
-      margin: 0 0 12px;
-    }
-
-    ul {
-      margin: 0;
-      padding-left: 20px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .contact-box {
-      border-left: 4px solid var(--gold);
-      background: var(--background);
-      padding: 14px 16px;
-      border-radius: 0 8px 8px 0;
-      margin: 18px 0;
-    }
-
-    .accent-row {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    .accent-row span {
-      height: 8px;
-      border-radius: 999px;
-      display: block;
-    }
-
-    .accent-row span:nth-child(1) {
-      background: var(--brand);
-    }
-
-    .accent-row span:nth-child(2) {
-      background: var(--gold);
-    }
-
-    .accent-row span:nth-child(3) {
-      background: var(--teal);
-    }
-
-    .accent-row span:nth-child(4) {
-      background: var(--indigo);
-    }
-
-    .accent-row span:nth-child(5) {
-      background: var(--green);
-    }
-
-    footer {
-      padding: 0 20px 36px;
-      color: var(--secondary-text);
-      font-size: 0.95rem;
-    }
-
-    @media (max-width: 760px) {
-      header {
-        padding-bottom: 44px;
-      }
-
-      nav {
-        margin-bottom: 36px;
-      }
-
-      .hero {
-        grid-template-columns: 1fr;
-      }
-
-      .app-preview {
-        margin: 0;
-        width: 100%;
-        max-width: 320px;
-      }
-
-      main {
-        margin-top: -18px;
-      }
-
-      section {
-        padding: 22px;
-      }
-
-      .grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YiJing Astro Support</title>
+<meta name="description" content="Support and privacy information for the YiJing Astro iOS app.">
+<style>
+:root{--beige:#f7f4ed;--surface:#fff;--red:#ae2f45;--red-dark:#822233;--gold:#cb8d3a;--ink:#1e2128;--muted:#626a77;--border:rgba(0,0,0,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--beige);color:var(--ink);line-height:1.6}a{color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+header{background:linear-gradient(135deg,var(--red),var(--red-dark));color:white;padding:28px 20px 56px}nav,.hero,main,footer{max-width:1040px;margin:auto}nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:44px}.brand{display:flex;align-items:center;gap:12px;font-weight:800}.logo{width:52px;height:52px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.22)}.nav-links{display:flex;gap:18px;flex-wrap:wrap}.nav-links a{color:white;text-decoration-color:rgba(255,255,255,.65)}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:36px;align-items:center}h1{margin:0 0 16px;font-size:clamp(2.5rem,6vw,4.8rem);line-height:1;letter-spacing:0}.hero p{margin:0;max-width:680px;color:rgba(255,255,255,.92);font-size:1.15rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:800;text-decoration:none}.button.primary{background:white;color:var(--red)}.button.secondary{border:1px solid rgba(255,255,255,.7);color:white}
+.preview{width:min(100%,290px);margin-left:auto;border:10px solid rgba(255,255,255,.32);border-radius:32px;background:var(--beige);color:var(--ink);padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.24);aspect-ratio:9/16;display:flex;flex-direction:column;justify-content:space-between}.preview h2{font-size:1.45rem}.hexagram{display:grid;gap:9px;margin:18px 0}.line{height:9px;border-radius:4px;background:var(--red)}.line.gold{background:var(--gold)}.line.broken{background:linear-gradient(90deg,var(--red) 0 42%,transparent 42% 58%,var(--red) 58% 100%)}.line.broken.gold{background:linear-gradient(90deg,var(--gold) 0 42%,transparent 42% 58%,var(--gold) 58% 100%)}.preview p{color:var(--muted);font-size:.95rem;margin:0}
+main{margin-top:-28px;padding:0 20px 56px}section{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:28px;margin-bottom:18px;box-shadow:0 8px 24px rgba(30,33,40,.08)}h2{margin:0 0 12px;font-size:1.55rem;line-height:1.2}h3{margin:22px 0 8px;font-size:1.05rem}p{margin:0 0 12px}ul{margin:0;padding-left:20px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.contact-box{border-left:4px solid var(--gold);background:var(--beige);padding:14px 16px;border-radius:0 8px 8px 0;margin:18px 0}.gold-rule{height:8px;background:var(--gold);border-radius:999px;margin-top:18px}footer{padding:0 20px 36px;color:var(--muted);font-size:.95rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.preview{margin:0;max-width:320px}main{margin-top:-18px}section{padding:22px}.grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <header>
-    <nav aria-label="Primary navigation">
-      <div class="brand">
-        <div class="mark" aria-hidden="true">YJ</div>
-        <span>YiJing Astro</span>
-      </div>
-      <div class="nav-links">
-        <a href="#support">Support</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
+<header>
+<nav>
+<div class="brand">
+<img class="logo" alt="YiJing Astro app logo" src="data:image/png;base64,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">
+<span>YiJing Astro</span>
+</div>
+<div class="nav-links"><a href="#support">Support</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a></div>
+</nav>
 
-    <div class="hero">
-      <div>
-        <h1>YiJing Astro</h1>
-        <p>
-          Support page for the YiJing Astro iOS app, combining I Ching-inspired insight
-          with astrological timing for personal reflection.
-        </p>
-        <div class="hero-actions">
-          <a class="button primary" href="mailto:kiron.geiger@gmail.com?subject=YiJing%20Astro%20Support">Email Support</a>
-          <a class="button secondary" href="#privacy">Privacy Policy</a>
-        </div>
-      </div>
+<div class="hero">
+<div>
+<h1>YiJing Astro</h1>
+<p>Support page for the YiJing Astro iOS app, combining I Ching-inspired insight with astrological timing for personal reflection.</p>
+<div class="actions">
+<a class="button primary" href="mailto:kiron.geiger@gmail.com?subject=YiJing%20Astro%20Support">Email Support</a>
+<a class="button secondary" href="#privacy">Privacy Policy</a>
+</div>
+</div>
+<div class="preview">
+<div>
+<h2>Reflection and timing</h2>
+<div class="hexagram" aria-hidden="true">
+<div class="line"></div><div class="line broken gold"></div><div class="line gold"></div>
+<div class="line broken"></div><div class="line"></div><div class="line broken gold"></div>
+</div>
+</div>
+<p>Designed as a quiet companion for contemplation, symbolism, and daily orientation.</p>
+</div>
+</div>
+</header>
 
-      <div class="app-preview" aria-label="YiJing Astro app preview">
-        <div class="preview-top">
-          <h2 class="preview-title">Reflection and timing</h2>
-          <div class="hexagram" aria-hidden="true">
-            <div class="line"></div>
-            <div class="line broken gold"></div>
-            <div class="line teal"></div>
-            <div class="line broken"></div>
-            <div class="line gold"></div>
-            <div class="line broken teal"></div>
-          </div>
-          <div class="preview-grid" aria-hidden="true">
-            <div class="mini-card">Contacts</div>
-            <div class="mini-card">Date</div>
-            <div class="mini-card">Hexagrams</div>
-            <div class="mini-card">Settings</div>
-          </div>
-        </div>
-        <p>Designed as a quiet companion for contemplation, symbolism, and daily orientation.</p>
-      </div>
-    </div>
-  </header>
+<main>
+<section id="support">
+<h2>Support</h2>
+<p>For help with YiJing Astro, email the developer directly. Please include your device model, iOS version, app version, and a short description of the issue.</p>
+<div class="contact-box"><strong>Support email:</strong> <a href="mailto:kiron.geiger@gmail.com?subject=YiJing%20Astro%20Support">kiron.geiger@gmail.com</a></div>
+<h3>Common Help Topics</h3>
+<ul>
+<li>If the app does not open correctly, restart your device and make sure iOS is up to date.</li>
+<li>If displayed data looks incorrect, check that date, time, and region settings are correct on your device.</li>
+<li>If you are reporting a bug, screenshots are helpful when available.</li>
+</ul>
+<div class="gold-rule"></div>
+</section>
 
-  <main>
-    <section id="support">
-      <h2>Support</h2>
-      <p>
-        For help with YiJing Astro, email the developer directly. Please include your device model,
-        iOS version, app version, and a short description of the issue.
-      </p>
+<div class="grid">
+<section>
+<h2>About the App</h2>
+<p>YiJing Astro is an iOS app for personal reflection using symbolic patterns, timing, and interpretive context. It is intended for contemplative and educational use.</p>
+</section>
+<section id="contact">
+<h2>Developer</h2>
+<p>YiJing Astro is developed and supported by Kiron Geiger.</p>
+<p><a href="mailto:kiron.geiger@gmail.com">kiron.geiger@gmail.com</a></p>
+</section>
+</div>
 
-      <div class="contact-box">
-        <strong>Support email:</strong>
-        <a href="mailto:kiron.geiger@gmail.com?subject=YiJing%20Astro%20Support">kiron.geiger@gmail.com</a>
-      </div>
+<section id="privacy">
+<h2>Privacy Policy</h2>
+<p><strong>Effective date:</strong> June 19, 2026</p>
+<p>YiJing Astro respects your privacy. The app is designed for personal use and does not sell personal information.</p>
+<h3>Information Collection</h3>
+<p>YiJing Astro does not intentionally collect, sell, or share personal information with third parties. If the app uses Apple system features, Apple may process limited technical information according to Apple's own privacy policies.</p>
+<h3>Email Support</h3>
+<p>If you contact support by email, your email address and the information you provide will be used only to respond to your request.</p>
+<h3>Analytics and Tracking</h3>
+<p>YiJing Astro does not include third-party advertising trackers. If this changes, this policy will be updated before release.</p>
+<h3>Contact</h3>
+<p>Questions about this privacy policy can be sent to <a href="mailto:kiron.geiger@gmail.com">kiron.geiger@gmail.com</a>.</p>
+</section>
+</main>
 
-      <h3>Common Help Topics</h3>
-      <ul>
-        <li>If the app does not open correctly, restart your device and make sure iOS is up to date.</li>
-        <li>If displayed data looks incorrect, check that date, time, and region settings are correct on your device.</li>
-        <li>If you are reporting a bug, screenshots are helpful when available.</li>
-      </ul>
-
-      <div class="accent-row" aria-hidden="true">
-        <span></span><span></span><span></span><span></span><span></span>
-      </div>
-    </section>
-
-    <div class="grid">
-      <section>
-        <h2>About the App</h2>
-        <p>
-          YiJing Astro is an iOS app for personal reflection using symbolic patterns,
-          timing, and interpretive context. It is intended for contemplative and
-          educational use.
-        </p>
-      </section>
-
-      <section id="contact">
-        <h2>Developer</h2>
-        <p>
-          YiJing Astro is developed and supported by Kiron Geiger.
-        </p>
-        <p>
-          <a href="mailto:kiron.geiger@gmail.com">kiron.geiger@gmail.com</a>
-        </p>
-      </section>
-    </div>
-
-    <section id="privacy">
-      <h2>Privacy Policy</h2>
-      <p><strong>Effective date:</strong> June 19, 2026</p>
-
-      <p>
-        YiJing Astro respects your privacy. The app is designed for personal use and does
-        not sell personal information.
-      </p>
-
-      <h3>Information Collection</h3>
-      <p>
-        YiJing Astro does not intentionally collect, sell, or share personal information
-        with third parties. If the app uses Apple system features, Apple may process
-        limited technical information according to Apple's own privacy policies.
-      </p>
-
-      <h3>Email Support</h3>
-      <p>
-        If you contact support by email, your email address and the information you provide
-        will be used only to respond to your request.
-      </p>
-
-      <h3>Analytics and Tracking</h3>
-      <p>
-        YiJing Astro does not include third-party advertising trackers. If this changes,
-        this policy will be updated before release.
-      </p>
-
-      <h3>Data Retention</h3>
-      <p>
-        Support emails may be retained as needed to resolve issues and maintain app quality.
-        You may request deletion of support correspondence by emailing
-        <a href="mailto:kiron.geiger@gmail.com">kiron.geiger@gmail.com</a>.
-      </p>
-
-      <h3>Contact</h3>
-      <p>
-        Questions about this privacy policy can be sent to
-        <a href="mailto:kiron.geiger@gmail.com">kiron.geiger@gmail.com</a>.
-      </p>
-    </section>
-  </main>
-
-  <footer>
-    <p>Copyright &copy; 2026 Kiron Geiger. All rights reserved.</p>
-  </footer>
+<footer>
+<p>Copyright &copy; 2026 Kiron Geiger. All rights reserved.</p>
+</footer>
 </body>
 </html>
-```
