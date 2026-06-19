@@ -7,15 +7,19 @@
   <meta name="description" content="Support, contact, and privacy information for the YiJing Astro iOS app." />
   <style>
     :root {
-      --ink: #172026;
-      --muted: #5f6b73;
-      --line: #d9e0e4;
-      --paper: #f7f4ef;
-      --panel: #ffffff;
-      --accent: #0f766e;
-      --accent-dark: #0b4f49;
-      --gold: #b7791f;
-      --blue: #284b63;
+      --background: #f7f4ed;
+      --surface: #ffffff;
+      --primary-text: #1e2128;
+      --secondary-text: #626a77;
+      --brand: #ae2f45;
+      --brand-dark: #822233;
+      --gold: #cb8d3a;
+      --teal: #207c81;
+      --indigo: #47579b;
+      --green: #427e5a;
+      --coral: #c0564b;
+      --border: rgba(0, 0, 0, 0.08);
+      --shadow: rgba(30, 33, 40, 0.08);
     }
 
     * {
@@ -25,28 +29,36 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
+      color: var(--primary-text);
+      background: var(--background);
       line-height: 1.6;
     }
 
     a {
-      color: var(--accent-dark);
+      color: var(--brand);
       text-decoration-thickness: 2px;
       text-underline-offset: 3px;
     }
 
     header {
       background:
-        linear-gradient(120deg, rgba(15, 118, 110, 0.92), rgba(40, 75, 99, 0.9)),
-        radial-gradient(circle at 20% 20%, rgba(183, 121, 31, 0.35), transparent 34%);
+        linear-gradient(135deg, rgba(174, 47, 69, 0.96), rgba(71, 87, 155, 0.92)),
+        linear-gradient(45deg, var(--gold), var(--teal));
       color: white;
-      padding: 32px 20px 56px;
+      padding: 28px 20px 54px;
+    }
+
+    nav,
+    .hero,
+    main,
+    footer {
+      max-width: 1040px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     nav {
-      max-width: 1040px;
-      margin: 0 auto 56px;
+      margin-bottom: 48px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -59,18 +71,18 @@
       align-items: center;
       gap: 12px;
       font-weight: 700;
-      letter-spacing: 0;
     }
 
     .mark {
       width: 42px;
       height: 42px;
       border-radius: 8px;
-      background: #fff;
-      color: var(--accent-dark);
+      background: var(--surface);
+      color: var(--brand);
       display: grid;
       place-items: center;
       font-weight: 800;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
     }
 
     .nav-links {
@@ -86,17 +98,15 @@
     }
 
     .hero {
-      max-width: 1040px;
-      margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr);
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
       gap: 36px;
       align-items: center;
     }
 
     h1 {
       margin: 0 0 16px;
-      font-size: clamp(2.4rem, 6vw, 4.8rem);
+      font-size: clamp(2.5rem, 6vw, 4.8rem);
       line-height: 1;
       letter-spacing: 0;
     }
@@ -127,22 +137,22 @@
     }
 
     .button.primary {
-      background: #fff;
-      color: var(--accent-dark);
+      background: var(--surface);
+      color: var(--brand);
     }
 
     .button.secondary {
       border: 1px solid rgba(255, 255, 255, 0.7);
-      color: #fff;
+      color: white;
     }
 
-    .phone {
-      width: min(100%, 280px);
+    .app-preview {
+      width: min(100%, 290px);
       margin-left: auto;
-      border: 10px solid rgba(255, 255, 255, 0.38);
+      border: 10px solid rgba(255, 255, 255, 0.36);
       border-radius: 32px;
-      background: #f8faf9;
-      color: var(--ink);
+      background: var(--background);
+      color: var(--primary-text);
       padding: 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
       aspect-ratio: 9 / 16;
@@ -151,45 +161,99 @@
       justify-content: space-between;
     }
 
-    .hexagram {
+    .preview-top {
       display: grid;
-      gap: 9px;
-      margin: 16px 0;
+      gap: 14px;
     }
 
-    .line {
-      height: 9px;
-      border-radius: 4px;
-      background: var(--accent);
-    }
-
-    .line.broken {
-      background: linear-gradient(90deg, var(--accent) 0 42%, transparent 42% 58%, var(--accent) 58% 100%);
-    }
-
-    .phone h2 {
+    .preview-title {
       margin: 0;
       font-size: 1.45rem;
       line-height: 1.15;
     }
 
-    .phone p {
-      color: var(--muted);
+    .hexagram {
+      display: grid;
+      gap: 9px;
+      margin: 8px 0 4px;
+    }
+
+    .line {
+      height: 9px;
+      border-radius: 4px;
+      background: var(--brand);
+    }
+
+    .line.gold {
+      background: var(--gold);
+    }
+
+    .line.teal {
+      background: var(--teal);
+    }
+
+    .line.broken {
+      background: linear-gradient(90deg, var(--brand) 0 42%, transparent 42% 58%, var(--brand) 58% 100%);
+    }
+
+    .line.broken.gold {
+      background: linear-gradient(90deg, var(--gold) 0 42%, transparent 42% 58%, var(--gold) 58% 100%);
+    }
+
+    .line.broken.teal {
+      background: linear-gradient(90deg, var(--teal) 0 42%, transparent 42% 58%, var(--teal) 58% 100%);
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .mini-card {
+      min-height: 58px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      padding: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .mini-card:nth-child(1) {
+      color: var(--teal);
+    }
+
+    .mini-card:nth-child(2) {
+      color: var(--gold);
+    }
+
+    .mini-card:nth-child(3) {
+      color: var(--indigo);
+    }
+
+    .mini-card:nth-child(4) {
+      color: var(--green);
+    }
+
+    .app-preview p {
+      color: var(--secondary-text);
       font-size: 0.95rem;
+      margin: 0;
     }
 
     main {
-      max-width: 1040px;
-      margin: -28px auto 0;
+      margin-top: -28px;
       padding: 0 20px 56px;
     }
 
     section {
-      background: var(--panel);
-      border: 1px solid var(--line);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 8px;
       padding: 28px;
       margin-bottom: 18px;
+      box-shadow: 0 8px 24px var(--shadow);
     }
 
     h2 {
@@ -221,14 +285,48 @@
 
     .contact-box {
       border-left: 4px solid var(--gold);
-      padding-left: 16px;
+      background: var(--background);
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 18px 0;
+    }
+
+    .accent-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .accent-row span {
+      height: 8px;
+      border-radius: 999px;
+      display: block;
+    }
+
+    .accent-row span:nth-child(1) {
+      background: var(--brand);
+    }
+
+    .accent-row span:nth-child(2) {
+      background: var(--gold);
+    }
+
+    .accent-row span:nth-child(3) {
+      background: var(--teal);
+    }
+
+    .accent-row span:nth-child(4) {
+      background: var(--indigo);
+    }
+
+    .accent-row span:nth-child(5) {
+      background: var(--green);
     }
 
     footer {
-      max-width: 1040px;
-      margin: 0 auto;
       padding: 0 20px 36px;
-      color: var(--muted);
+      color: var(--secondary-text);
       font-size: 0.95rem;
     }
 
@@ -245,7 +343,7 @@
         grid-template-columns: 1fr;
       }
 
-      .phone {
+      .app-preview {
         margin: 0;
         width: 100%;
         max-width: 320px;
@@ -292,16 +390,22 @@
         </div>
       </div>
 
-      <div class="phone" aria-label="YiJing Astro app preview">
-        <div>
-          <h2>Reflection and timing</h2>
+      <div class="app-preview" aria-label="YiJing Astro app preview">
+        <div class="preview-top">
+          <h2 class="preview-title">Reflection and timing</h2>
           <div class="hexagram" aria-hidden="true">
             <div class="line"></div>
+            <div class="line broken gold"></div>
+            <div class="line teal"></div>
             <div class="line broken"></div>
-            <div class="line"></div>
-            <div class="line broken"></div>
-            <div class="line broken"></div>
-            <div class="line"></div>
+            <div class="line gold"></div>
+            <div class="line broken teal"></div>
+          </div>
+          <div class="preview-grid" aria-hidden="true">
+            <div class="mini-card">Contacts</div>
+            <div class="mini-card">Date</div>
+            <div class="mini-card">Hexagrams</div>
+            <div class="mini-card">Settings</div>
           </div>
         </div>
         <p>Designed as a quiet companion for contemplation, symbolism, and daily orientation.</p>
@@ -328,6 +432,10 @@
         <li>If displayed data looks incorrect, check that date, time, and region settings are correct on your device.</li>
         <li>If you are reporting a bug, screenshots are helpful when available.</li>
       </ul>
+
+      <div class="accent-row" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
     </section>
 
     <div class="grid">
